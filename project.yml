@@ -1,0 +1,48 @@
+name: BookNotes
+options:
+  bundleIdPrefix: com.doge
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+settings:
+  SWIFT_VERSION: "5.9"
+  DEVELOPMENT_TEAM: ""
+targets:
+  BookNotes:
+    type: application
+    platform: iOS
+    sources:
+      - BookNotes
+    settings:
+      INFOPLIST_FILE: BookNotes/Info.plist
+      PRODUCT_BUNDLE_IDENTIFIER: com.doge.BookNotes
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SWIFT_EMIT_LOC_STRINGS: "YES"
+    info:
+      path: BookNotes/Info.plist
+      properties:
+        CFBundleDisplayName: BookNotes
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        NSPhotoLibraryUsageDescription: "BookNotes needs access to your photo library to import book table of contents images."
+        NSCameraUsageDescription: "BookNotes needs camera access to photograph book table of contents."
+  BookNotesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - BookNotesTests
+    dependencies:
+      - target: BookNotes
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.doge.BookNotesTests
+  BookNotesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - BookNotesUITests
+    dependencies:
+      - target: BookNotes
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.doge.BookNotesUITests
